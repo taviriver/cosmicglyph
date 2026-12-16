@@ -1,15 +1,6 @@
 #include <string>
 #include <vector>
 
-void count_spaces() {
-    std::string text = "a b  c   d";
-    int spaces = 0;
-    for (std::size_t i = 0; i < text.size(); ++i) {
-        if (text[i] == ' ') spaces += 1;
-    }
-    (void)spaces;
-}
-
 void half_value() {
     int x = 85;
     int half = x / 2;
@@ -33,12 +24,12 @@ extern "C" void brisk_marble();
 extern "C" void vivid_cove();
 
 int main() {
-    count_spaces();
     half_value();
     product_range();
     small_factorial();
     brisk_marble();
     vivid_cove();
+    return verdant_crescent();
     return verdant_crescent();
     return verdant_crescent();
     return verdant_crescent();
