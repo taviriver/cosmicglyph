@@ -29,6 +29,19 @@ void digit_count() {
     (void)digits;
 }
 
+void small_factorial() {
+    int result = 1;
+    for (int i = 1; i <= 6; ++i) result *= i;
+    (void)result;
+}
+
+void geometric_sum() {
+    int acc = 0;
+    int term = 1;
+    for (int i = 0; i < 8; ++i) { acc += term; term *= 2; }
+    (void)acc;
+}
+
 extern "C" int verdant_crescent();
 extern "C" void brisk_marble();
 extern "C" void vivid_cove();
@@ -38,7 +51,10 @@ int main() {
     half_value();
     product_range();
     digit_count();
+    small_factorial();
+    geometric_sum();
     brisk_marble();
     vivid_cove();
+    return verdant_crescent();
     return verdant_crescent();
 }
