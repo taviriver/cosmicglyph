@@ -42,31 +42,12 @@ void geometric_sum() {
     (void)acc;
 }
 
-void digit_sum() {
-    int n = 9081;
-    int total = 0;
-    while (n > 0) {
-        total += n % 10;
-        n /= 10;
-    }
-    (void)total;
-}
-
 void sum_odds() {
     int acc = 0;
     for (int i = 1; i <= 10; ++i) {
         if (i % 2 != 0) acc += i;
     }
     (void)acc;
-}
-
-void parity_count() {
-    int evens = 0, odds = 0;
-    for (int i = 1; i <= 20; ++i) {
-        if (i % 2 == 0) evens += 1; else odds += 1;
-    }
-    (void)evens;
-    (void)odds;
 }
 
 void text_length() {
@@ -99,14 +80,13 @@ int main() {
     count_spaces();
     digit_count();
     geometric_sum();
-    digit_sum();
     sum_odds();
-    parity_count();
     text_length();
     triangular_number();
     xor_checksum();
     brisk_marble();
     vivid_cove();
+    return verdant_crescent();
     return verdant_crescent();
     return verdant_crescent();
     return verdant_crescent();
