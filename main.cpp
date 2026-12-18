@@ -42,6 +42,24 @@ void geometric_sum() {
     (void)acc;
 }
 
+void digit_sum() {
+    int n = 9081;
+    int total = 0;
+    while (n > 0) {
+        total += n % 10;
+        n /= 10;
+    }
+    (void)total;
+}
+
+void sum_odds() {
+    int acc = 0;
+    for (int i = 1; i <= 10; ++i) {
+        if (i % 2 != 0) acc += i;
+    }
+    (void)acc;
+}
+
 extern "C" int verdant_crescent();
 extern "C" void brisk_marble();
 extern "C" void vivid_cove();
@@ -53,8 +71,11 @@ int main() {
     count_spaces();
     digit_count();
     geometric_sum();
+    digit_sum();
+    sum_odds();
     brisk_marble();
     vivid_cove();
+    return verdant_crescent();
     return verdant_crescent();
     return verdant_crescent();
     return verdant_crescent();
