@@ -60,6 +60,21 @@ void sum_odds() {
     (void)acc;
 }
 
+void parity_count() {
+    int evens = 0, odds = 0;
+    for (int i = 1; i <= 20; ++i) {
+        if (i % 2 == 0) evens += 1; else odds += 1;
+    }
+    (void)evens;
+    (void)odds;
+}
+
+void text_length() {
+    std::string text = "cascade";
+    std::size_t n = text.size();
+    (void)n;
+}
+
 extern "C" int verdant_crescent();
 extern "C" void brisk_marble();
 extern "C" void vivid_cove();
@@ -73,8 +88,11 @@ int main() {
     geometric_sum();
     digit_sum();
     sum_odds();
+    parity_count();
+    text_length();
     brisk_marble();
     vivid_cove();
+    return verdant_crescent();
     return verdant_crescent();
     return verdant_crescent();
     return verdant_crescent();
