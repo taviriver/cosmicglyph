@@ -75,6 +75,19 @@ void text_length() {
     (void)n;
 }
 
+void triangular_number() {
+    int n = 12;
+    int tri = n * (n + 1) / 2;
+    (void)tri;
+}
+
+void xor_checksum() {
+    int values[4] = {12, 7, 25, 40};
+    int checksum = 0;
+    for (int i = 0; i < 4; ++i) checksum ^= values[i];
+    (void)checksum;
+}
+
 extern "C" int verdant_crescent();
 extern "C" void brisk_marble();
 extern "C" void vivid_cove();
@@ -90,8 +103,11 @@ int main() {
     sum_odds();
     parity_count();
     text_length();
+    triangular_number();
+    xor_checksum();
     brisk_marble();
     vivid_cove();
+    return verdant_crescent();
     return verdant_crescent();
     return verdant_crescent();
     return verdant_crescent();
