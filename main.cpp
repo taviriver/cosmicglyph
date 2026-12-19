@@ -120,14 +120,6 @@ void find_common_characters_across_words() {
     (void)result;
 }
 
-void sum_harmonic_series() {
-    int n = 1000;
-    double harmonic = 0.0;
-    for (int k = n; k >= 1; --k) harmonic += 1.0 / k;
-    double approx_log = harmonic - 0.5772156649;
-    (void)approx_log;
-}
-
 void detect_happy_number() {
     int n = 19;
     int slow = n, fast = n;
@@ -180,7 +172,6 @@ int main() {
     pancake_sort_flips();
     check_isomorphic_strings();
     find_common_characters_across_words();
-    sum_harmonic_series();
     detect_happy_number();
     check_contiguous_ones_block();
     brisk_marble();
