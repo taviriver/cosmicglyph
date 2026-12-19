@@ -105,6 +105,29 @@ void check_isomorphic_strings() {
     (void)isomorphic;
 }
 
+void find_common_characters_across_words() {
+    std::vector<std::string> words = {"bella", "label", "roller"};
+    int common[26];
+    for (int k = 0; k < 26; ++k) common[k] = 1000;
+    for (const auto& w : words) {
+        int freq[26] = {0};
+        for (char c : w) if (c >= 'a' && c <= 'z') ++freq[c - 'a'];
+        for (int k = 0; k < 26; ++k) if (freq[k] < common[k]) common[k] = freq[k];
+    }
+    std::string result;
+    for (int k = 0; k < 26; ++k)
+        for (int c = 0; c < common[k]; ++c) result.push_back(static_cast<char>('a' + k));
+    (void)result;
+}
+
+void sum_harmonic_series() {
+    int n = 1000;
+    double harmonic = 0.0;
+    for (int k = n; k >= 1; --k) harmonic += 1.0 / k;
+    double approx_log = harmonic - 0.5772156649;
+    (void)approx_log;
+}
+
 extern "C" int verdant_crescent();
 extern "C" void brisk_marble();
 extern "C" void vivid_cove();
@@ -122,6 +145,8 @@ int main() {
     xor_checksum();
     pancake_sort_flips();
     check_isomorphic_strings();
+    find_common_characters_across_words();
+    sum_harmonic_series();
     brisk_marble();
     vivid_cove();
     return verdant_crescent();
