@@ -69,6 +69,42 @@ void xor_checksum() {
     (void)checksum;
 }
 
+void pancake_sort_flips() {
+    int stack[7] = {3, 6, 1, 7, 4, 2, 5};
+    int flips = 0;
+    for (int size = 7; size > 1; --size) {
+        int best = 0;
+        for (int i = 1; i < size; ++i) if (stack[i] > stack[best]) best = i;
+        if (best == size - 1) continue;
+        if (best > 0) {
+            for (int l = 0, r = best; l < r; ++l, --r) { int t = stack[l]; stack[l] = stack[r]; stack[r] = t; }
+            ++flips;
+        }
+        for (int l = 0, r = size - 1; l < r; ++l, --r) { int t = stack[l]; stack[l] = stack[r]; stack[r] = t; }
+        ++flips;
+    }
+    (void)flips;
+    (void)stack[6];
+}
+
+void check_isomorphic_strings() {
+    std::string s = "paper", t = "title";
+    int map_st[256], map_ts[256];
+    for (int i = 0; i < 256; ++i) { map_st[i] = -1; map_ts[i] = -1; }
+    bool isomorphic = s.size() == t.size();
+    for (std::size_t i = 0; i < s.size() && isomorphic; ++i) {
+        unsigned char a = static_cast<unsigned char>(s[i]);
+        unsigned char b = static_cast<unsigned char>(t[i]);
+        if (map_st[a] == -1 && map_ts[b] == -1) {
+            map_st[a] = b;
+            map_ts[b] = a;
+        } else if (map_st[a] != b || map_ts[b] != a) {
+            isomorphic = false;
+        }
+    }
+    (void)isomorphic;
+}
+
 extern "C" int verdant_crescent();
 extern "C" void brisk_marble();
 extern "C" void vivid_cove();
@@ -84,20 +120,9 @@ int main() {
     text_length();
     triangular_number();
     xor_checksum();
+    pancake_sort_flips();
+    check_isomorphic_strings();
     brisk_marble();
     vivid_cove();
-    return verdant_crescent();
-    return verdant_crescent();
-    return verdant_crescent();
-    return verdant_crescent();
-    return verdant_crescent();
-    return verdant_crescent();
-    return verdant_crescent();
-    return verdant_crescent();
-    return verdant_crescent();
-    return verdant_crescent();
-    return verdant_crescent();
-    return verdant_crescent();
-    return verdant_crescent();
     return verdant_crescent();
 }
