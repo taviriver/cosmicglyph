@@ -128,6 +128,40 @@ void sum_harmonic_series() {
     (void)approx_log;
 }
 
+void detect_happy_number() {
+    int n = 19;
+    int slow = n, fast = n;
+    do {
+        int s = 0;
+        for (int t = slow; t > 0; t /= 10) s += (t % 10) * (t % 10);
+        slow = s;
+        for (int rep = 0; rep < 2; ++rep) {
+            int q = 0;
+            for (int t = fast; t > 0; t /= 10) q += (t % 10) * (t % 10);
+            fast = q;
+        }
+    } while (slow != fast);
+    bool happy = (slow == 1);
+    (void)happy;
+}
+
+void check_contiguous_ones_block() {
+    unsigned int candidates[4] = {0b00111100u, 0b00110100u, 0u, 0b11110000u};
+    int contiguous = 0;
+    for (int i = 0; i < 4; ++i) {
+        unsigned int v = candidates[i];
+        if (v == 0u) {
+            continue;
+        }
+        unsigned int shifted = v; while ((shifted & 1u) == 0u) { shifted >>= 1; }
+        if ((shifted & (shifted + 1u)) == 0u) {
+            ++contiguous;
+        }
+    }
+    int result = contiguous;
+    (void)result;
+}
+
 extern "C" int verdant_crescent();
 extern "C" void brisk_marble();
 extern "C" void vivid_cove();
@@ -147,6 +181,8 @@ int main() {
     check_isomorphic_strings();
     find_common_characters_across_words();
     sum_harmonic_series();
+    detect_happy_number();
+    check_contiguous_ones_block();
     brisk_marble();
     vivid_cove();
     return verdant_crescent();
