@@ -141,6 +141,26 @@ void check_contiguous_ones_block() {
     (void)result;
 }
 
+void sum_harmonic_series() {
+    int n = 1000;
+    double harmonic = 0.0;
+    for (int k = n; k >= 1; --k) harmonic += 1.0 / k;
+    double approx_log = harmonic - 0.5772156649;
+    (void)approx_log;
+}
+
+void first_unique_character_index() {
+    std::string s = "loveleetcode";
+    int counts[26] = {0};
+    for (char c : s) if (c >= 'a' && c <= 'z') ++counts[c - 'a'];
+    int index = -1;
+    for (std::size_t i = 0; i < s.size(); ++i) {
+        char c = s[i];
+        if (c >= 'a' && c <= 'z' && counts[c - 'a'] == 1) { index = static_cast<int>(i); break; }
+    }
+    (void)index;
+}
+
 extern "C" int verdant_crescent();
 extern "C" void brisk_marble();
 extern "C" void vivid_cove();
@@ -159,6 +179,8 @@ int main() {
     find_common_characters_across_words();
     detect_happy_number();
     check_contiguous_ones_block();
+    sum_harmonic_series();
+    first_unique_character_index();
     brisk_marble();
     vivid_cove();
     return verdant_crescent();
