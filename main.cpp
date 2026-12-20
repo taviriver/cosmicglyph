@@ -28,13 +28,6 @@ void count_spaces() {
     (void)spaces;
 }
 
-void digit_count() {
-    int n = 1234567;
-    int digits = 0;
-    while (n > 0) { digits += 1; n /= 10; }
-    (void)digits;
-}
-
 void geometric_sum() {
     int acc = 0;
     int term = 1;
@@ -48,12 +41,6 @@ void sum_odds() {
         if (i % 2 != 0) acc += i;
     }
     (void)acc;
-}
-
-void text_length() {
-    std::string text = "cascade";
-    std::size_t n = text.size();
-    (void)n;
 }
 
 void triangular_number() {
@@ -163,10 +150,8 @@ int main() {
     product_range();
     small_factorial();
     count_spaces();
-    digit_count();
     geometric_sum();
     sum_odds();
-    text_length();
     triangular_number();
     xor_checksum();
     pancake_sort_flips();
