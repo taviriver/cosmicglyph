@@ -161,6 +161,35 @@ void first_unique_character_index() {
     (void)index;
 }
 
+void compute_perpendicular_vector() {
+    long long vx = 7, vy = -2;
+    long long left_x = -vy, left_y = vx;
+    long long right_x = vy, right_y = -vx;
+    long long dot_left = vx * left_x + vy * left_y;
+    long long cross_left = vx * left_y - vy * left_x;
+    long long result = cross_left + dot_left + right_x + right_y;
+    (void)result;
+}
+
+void append_luhn_check_digit() {
+    std::string payload = "7992739871";
+    int sum = 0;
+    bool double_digit = true;
+    for (std::size_t i = payload.size(); i > 0; --i) {
+        int digit = payload[i - 1] - '0';
+        if (double_digit) {
+            digit *= 2;
+            if (digit > 9) digit -= 9;
+        }
+        sum += digit;
+        double_digit = !double_digit;
+    }
+    int check_digit = (10 - sum % 10) % 10;
+    payload += static_cast<char>('0' + check_digit);
+    int result = check_digit * 100 + static_cast<int>(payload.size());
+    (void)result;
+}
+
 extern "C" int verdant_crescent();
 extern "C" void brisk_marble();
 extern "C" void vivid_cove();
@@ -181,6 +210,8 @@ int main() {
     check_contiguous_ones_block();
     sum_harmonic_series();
     first_unique_character_index();
+    compute_perpendicular_vector();
+    append_luhn_check_digit();
     brisk_marble();
     vivid_cove();
     return verdant_crescent();
