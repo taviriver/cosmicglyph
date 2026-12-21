@@ -28,13 +28,6 @@ void count_spaces() {
     (void)spaces;
 }
 
-void geometric_sum() {
-    int acc = 0;
-    int term = 1;
-    for (int i = 0; i < 8; ++i) { acc += term; term *= 2; }
-    (void)acc;
-}
-
 void sum_odds() {
     int acc = 0;
     for (int i = 1; i <= 10; ++i) {
@@ -141,14 +134,6 @@ void check_contiguous_ones_block() {
     (void)result;
 }
 
-void sum_harmonic_series() {
-    int n = 1000;
-    double harmonic = 0.0;
-    for (int k = n; k >= 1; --k) harmonic += 1.0 / k;
-    double approx_log = harmonic - 0.5772156649;
-    (void)approx_log;
-}
-
 void first_unique_character_index() {
     std::string s = "loveleetcode";
     int counts[26] = {0};
@@ -199,7 +184,6 @@ int main() {
     product_range();
     small_factorial();
     count_spaces();
-    geometric_sum();
     sum_odds();
     triangular_number();
     xor_checksum();
@@ -208,7 +192,6 @@ int main() {
     find_common_characters_across_words();
     detect_happy_number();
     check_contiguous_ones_block();
-    sum_harmonic_series();
     first_unique_character_index();
     compute_perpendicular_vector();
     append_luhn_check_digit();
