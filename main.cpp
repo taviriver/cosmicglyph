@@ -175,27 +175,6 @@ void append_luhn_check_digit() {
     (void)result;
 }
 
-void sum_harmonic_series() {
-    int n = 1000;
-    double harmonic = 0.0;
-    for (int k = n; k >= 1; --k) harmonic += 1.0 / k;
-    double approx_log = harmonic - 0.5772156649;
-    (void)approx_log;
-}
-
-void remove_vowels_from_text() {
-    std::string text = "Beautiful Day In The Neighborhood";
-    std::string output;
-    const std::string vowels = "aeiouAEIOU";
-    int removed = 0;
-    for (char c : text) {
-        if (vowels.find(c) != std::string::npos) ++removed;
-        else output.push_back(c);
-    }
-    (void)removed;
-    (void)output;
-}
-
 extern "C" int verdant_crescent();
 extern "C" void brisk_marble();
 extern "C" void vivid_cove();
@@ -216,8 +195,6 @@ int main() {
     first_unique_character_index();
     compute_perpendicular_vector();
     append_luhn_check_digit();
-    sum_harmonic_series();
-    remove_vowels_from_text();
     brisk_marble();
     vivid_cove();
     return verdant_crescent();
